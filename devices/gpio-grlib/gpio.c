@@ -3,14 +3,14 @@
  *
  * Operating system loader
  *
- * GR716 GPIO driver
+ * GRLIB GPIO driver
  *
  * Copyright 2022 Phoenix Systems
  * Author: Lukasz Leczkowski
  *
  * This file is part of Phoenix-RTOS.
  *
- * %LICENSE%
+ * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <lib/lib.h>
