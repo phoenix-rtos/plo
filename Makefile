@@ -14,6 +14,8 @@ KERNEL=1
 
 include ../phoenix-rtos-build/Makefile.common
 
+REPO_LICENSE := BSD-3-Clause
+
 LDGEN ?= $(CC)
 
 CFLAGS += -I. -ffreestanding
@@ -59,6 +61,13 @@ base_noimg: $(PREFIX_PROG_STRIPPED)plo-$(TARGET_FAMILY)-$(TARGET_SUBFAMILY).elf
 
 ram: $(PREFIX_PROG_STRIPPED)plo-ram-$(TARGET_FAMILY)-$(TARGET_SUBFAMILY).elf $(PREFIX_PROG_STRIPPED)plo-ram-$(TARGET_FAMILY)-$(TARGET_SUBFAMILY).img
 ram_noimg: $(PREFIX_PROG_STRIPPED)plo-ram-$(TARGET_FAMILY)-$(TARGET_SUBFAMILY).elf
+
+# SBOM metadata fragment
+NAME := plo
+SBOM_TYPE := bootloader
+SBOM_ARTIFACTS := $(foreach variant,plo plo-ram,$(addprefix $(PREFIX_PROG_STRIPPED)$(variant)-$(TARGET_FAMILY)-$(TARGET_SUBFAMILY),.elf .img))
+include $(MAKES_PATH)/generate-sbom.mk
+base base_noimg ram ram_noimg: $(SBOM_FRAG)
 
 
 $(PLO_SCRIPT_DIR)/script.plo $(PLO_SCRIPT_DIR)/script-ram.plo: | $(PLO_SCRIPT_DIR)/.
