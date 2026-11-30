@@ -1,0 +1,43 @@
+{
+	"bomFormat": "CycloneDX",
+	"specVersion": "1.6",
+	"version": 1,
+	"metadata": {
+		"component": {
+			"type": "firmware",
+			"name": "riscv-sbi",
+			"description": "Phoenix-RTOS RISC-V SBI firmware"
+		}
+	},
+	"components": [
+		{
+			"type": "library",
+			"bom-ref": "opensbi",
+			"name": "opensbi",
+			"description": "16550 UART driver",
+			"supplier": {
+				"name": "OpenSBI project (Western Digital)",
+				"url": [
+					"https://github.com/riscv-software-src/opensbi"
+				]
+			},
+			"licenses": [
+				{
+					"license": {
+						"id": "BSD-2-Clause"
+					}
+				}
+			],
+			"properties": [
+				{
+					"name": "source",
+					"value": "devices/uart-16550.c, rewritten from lib/utils/serial/uart8250.c"
+				},
+				{
+					"name": "note",
+					"value": "Version unknown. No CPE in NVD."
+				}
+			]
+		}
+	]
+}

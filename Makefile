@@ -60,6 +60,15 @@ base_noimg: $(PREFIX_PROG_STRIPPED)plo-$(TARGET_FAMILY)-$(TARGET_SUBFAMILY).elf
 ram: $(PREFIX_PROG_STRIPPED)plo-ram-$(TARGET_FAMILY)-$(TARGET_SUBFAMILY).elf $(PREFIX_PROG_STRIPPED)plo-ram-$(TARGET_FAMILY)-$(TARGET_SUBFAMILY).img
 ram_noimg: $(PREFIX_PROG_STRIPPED)plo-ram-$(TARGET_FAMILY)-$(TARGET_SUBFAMILY).elf
 
+# SBOM metadata fragment
+NAME := plo
+LICENSE := BSD-3-Clause
+SBOM_TYPE := bootloader
+SBOM_ARTIFACTS := $(foreach variant,plo plo-ram,$(addprefix $(PREFIX_PROG_STRIPPED)$(variant)-$(TARGET_FAMILY)-$(TARGET_SUBFAMILY),.elf .img))
+SBOM_MAKEFILE_PATH := $(CURDIR)/Makefile
+include $(MAKES_PATH)/generate-sbom.mk
+base base_noimg ram ram_noimg: $(SBOM_FRAG)
+
 
 $(PLO_SCRIPT_DIR)/script.plo $(PLO_SCRIPT_DIR)/script-ram.plo: | $(PLO_SCRIPT_DIR)/.
 	@echo "TOUCH $(@F)"
