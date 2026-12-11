@@ -13,6 +13,8 @@ KERNEL=1
 
 include ../../phoenix-rtos-build/Makefile.common
 
+REPO_LICENSE := BSD-3-Clause
+
 # check necessary variables
 ifeq ($(filter clean,$(MAKECMDGOALS)),)
   ifeq ($(PAYLOAD_PATH),)
@@ -61,6 +63,14 @@ all: base ram
 base: $(PREFIX_PROG_STRIPPED)sbi-$(TARGET_SUBFAMILY).elf $(PREFIX_PROG_STRIPPED)sbi-$(TARGET_SUBFAMILY).img
 
 ram: $(PREFIX_PROG_STRIPPED)sbi-ram-$(TARGET_SUBFAMILY).elf $(PREFIX_PROG_STRIPPED)sbi-ram-$(TARGET_SUBFAMILY).img
+
+# SBOM metadata fragment
+NAME := riscv-sbi
+SBOM_TYPE := bootloader
+SBOM_ARTIFACTS := $(foreach variant,sbi sbi-ram,$(addprefix $(PREFIX_PROG_STRIPPED)$(variant)-$(TARGET_SUBFAMILY),.elf .img) $(PREFIX_PROG)$(variant)-$(TARGET_SUBFAMILY).elf)
+LOCAL_SBOM := sbom.json
+include $(MAKES_PATH)/generate-sbom.mk
+base ram: $(SBOM_FRAG)
 
 
 $(PREFIX_PROG)sbi-$(TARGET_SUBFAMILY).elf: $(PREFIX_O)/sbi-$(TARGET_SUBFAMILY).ld $(OBJS) | $(PREFIX_PROG)/.
